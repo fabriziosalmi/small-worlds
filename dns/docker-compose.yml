@@ -1,6 +1,6 @@
 services:
   coredns:
-    image: coredns/coredns:1.12.0
+    image: coredns/coredns:1.15.0
     command: ["-conf", "/etc/coredns/Corefile"]
     ports:
       - "127.0.0.1:1053:1053/udp"
