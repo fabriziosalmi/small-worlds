@@ -1,0 +1,27 @@
+name: Report factual or encoding error
+description: Report a historical, scientific, linguistic, DAG, or DNS encoding issue in an existing record
+labels: ["data-bug"]
+body:
+  - type: input
+    id: record_id
+    attributes:
+      label: Record ID or slug
+      placeholder: "e.g., PHY-041 or gravita"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What is wrong?
+      description: Describe the factual, chronological, linguistic, or DNS wire issue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction and source
+      description: Provide the proposed fix (within 255 UTF-8 bytes if modifying answer) and an authoritative reference.
+    validations:
+      required: true

@@ -1,0 +1,29 @@
+{
+  "dataset_versions": {
+    "v1.0.0": {
+      "timestamp": "2026-12-11T10:11:04.791808Z",
+      "metrics": {
+        "total_definitions": 1380,
+        "v4_migrated_definitions": 1380,
+        "dns_255b_compliance_ratio": 1.0,
+        "answer_utf8_bytes_min": 194,
+        "answer_utf8_bytes_mean": 232.4,
+        "answer_utf8_bytes_max": 251,
+        "utf8_accent_overhead_max": 14,
+        "gulpease_mean": 46.2,
+        "gulpease_median": 44.6,
+        "dag_depth": 37,
+        "edges_per_node": 1.3225,
+        "roots_count": 45,
+        "hubs_count": 84,
+        "leaves_count": 632,
+        "cross_category_ratio": 0.2658,
+        "it_ttr": 0.2331,
+        "answer_ttr": 0.2947,
+        "unique_anchor_tokens": 115,
+        "average_anchors_per_def": 7.0601
+      }
+    }
+  },
+  "model_benchmarks": {}
+}

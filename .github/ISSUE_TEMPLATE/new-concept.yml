@@ -1,0 +1,67 @@
+name: Propose new concept
+description: Suggest a new Italian Q&A entry for the Small Worlds dataset
+labels: ["concept-proposal"]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: Concept (Italian canonical title)
+      placeholder: "e.g., Effetto fotoelettrico"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - PHY
+        - MAT
+        - CHE
+        - BIO
+        - GEO
+        - AST
+        - MED
+        - INF
+        - ING
+        - FIL
+        - SOC
+        - STO
+        - ART
+        - LET
+        - MUS
+    validations:
+      required: true
+
+  - type: input
+    id: year
+    attributes:
+      label: Year of emergence / first formulation
+      description: Integer year (negative for BCE or geological/cosmological epochs)
+      placeholder: "e.g., 1905 or -300"
+    validations:
+      required: true
+
+  - type: input
+    id: question
+    attributes:
+      label: Italian question
+      description: Grammatically complete Italian question ending with '?' (8..160 chars)
+    validations:
+      required: true
+
+  - type: textarea
+    id: answer
+    attributes:
+      label: Italian answer (<= 255 UTF-8 bytes)
+      description: Self-contained encyclopedic Italian answer naming the subject in its opening clause. Accented vowels take 2 UTF-8 bytes.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary or encyclopedic sources
+      description: Reference supporting the date, attribution, and technical accuracy.
+    validations:
+      required: true

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Small Worlds - Explorer</title>
+  <meta name="description" content="Chronologically ordered, prerequisite-linked Italian Q&A dataset compliant with RFC 1035 DNS TXT 255-byte limit.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <h1>Small Worlds</h1>
+        <p class="subtitle">Italian Q&amp;A knowledge DAG engineered for RFC 1035 DNS TXT (&lt;= 255 UTF-8 bytes).</p>
+      </div>
+      <nav class="header-links" aria-label="Project links">
+        <a href="https://github.com/fabriziosalmi/small-worlds" rel="noopener">GitHub</a>
+        <a href="#leaderboard-section" id="leaderboard-link" hidden>Benchmarks</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <dl class="metrics-bar" id="metrics-bar" aria-label="Dataset summary metrics">
+        <div><dt>Concepts</dt><dd id="m-total">-</dd></div>
+        <div><dt>Categories</dt><dd id="m-cats">-</dd></div>
+        <div><dt>DAG Edges</dt><dd id="m-edges">-</dd></div>
+        <div><dt>Max TXT Size</dt><dd id="m-maxbytes">-</dd></div>
+        <div><dt>Version</dt><dd id="m-version">-</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Filter concepts">
+      <div class="control-group control-search">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Concept, question, answer, author, ID, tag..." autocomplete="off">
+      </div>
+      <div class="control-group">
+        <label for="f-cat">Category</label>
+        <select id="f-cat"><option value="">All categories</option></select>
+      </div>
+      <div class="control-group">
+        <label for="f-era">Era</label>
+        <select id="f-era"><option value="">All eras</option></select>
+      </div>
+      <div class="control-group">
+        <label for="f-lvl">Level</label>
+        <select id="f-lvl">
+          <option value="">All levels</option>
+          <option value="1">L1</option>
+          <option value="2">L2</option>
+          <option value="3">L3</option>
+          <option value="4">L4</option>
+          <option value="5">L5</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="f-sort">Sort</label>
+        <select id="f-sort">
+          <option value="year_asc">Chronological</option>
+          <option value="year_desc">Newest first</option>
+          <option value="bytes_desc">Largest UTF-8 bytes</option>
+          <option value="prereqs_desc">Most prerequisites</option>
+          <option value="id_asc">ID (A-Z)</option>
+        </select>
+      </div>
+      <div class="control-actions">
+        <button type="button" id="btn-reset">Reset</button>
+      </div>
+    </section>
+
+    <div class="status-line">
+      <span id="result-count" role="status" aria-live="polite">Loading dataset...</span>
+      <div class="pager" aria-label="Pagination">
+        <button type="button" id="btn-prev" disabled>Prev</button>
+        <span id="page-info">1 / 1</span>
+        <button type="button" id="btn-next" disabled>Next</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="list-pane" aria-labelledby="table-caption">
+        <div tabindex="0" role="region" aria-labelledby="table-caption" class="table-wrapper">
+          <table id="concepts-table">
+            <caption id="table-caption" class="sr-only">Small Worlds concepts</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Year</th>
+                <th scope="col">Concept</th>
+                <th scope="col">Cat</th>
+                <th scope="col">Lvl</th>
+                <th scope="col">Bytes</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="detail-pane" id="detail-pane" aria-label="Concept inspector">
+        <div class="detail-empty" id="detail-empty">Select a concept to inspect its Q&amp;A, prerequisite DAG, and DNS records.</div>
+        <article id="detail-content" hidden>
+          <div class="detail-meta-top">
+            <code id="d-id"></code>
+            <span id="d-cat-disc"></span>
+            <span id="d-era-year"></span>
+            <span id="d-lvl"></span>
+          </div>
+          <h2 id="d-concept"></h2>
+
+          <div class="qa-block">
+            <div class="field-label">Question</div>
+            <p class="question-text" id="d-question"></p>
+            <div class="field-label">Answer</div>
+            <p class="answer-text" id="d-answer"></p>
+          </div>
+
+          <div class="byte-meter" aria-label="RFC 1035 byte budget">
+            <div class="byte-meter-head">
+              <span>RFC 1035 TXT payload</span>
+              <code id="d-bytes-label">0 / 255 B</code>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="d-bytes-fill"></div></div>
+          </div>
+
+          <dl class="attrib-grid">
+            <div><dt>Author</dt><dd id="d-author">-</dd></div>
+            <div><dt>Source</dt><dd id="d-source">-</dd></div>
+            <div><dt>Tags</dt><dd id="d-tags">-</dd></div>
+          </dl>
+
+          <div class="dag-section">
+            <div class="field-label">Prerequisites (<span id="d-prereq-count">0</span>)</div>
+            <div class="chip-list" id="d-prereqs"></div>
+
+            <div class="field-label">Unlocks (<span id="d-unlock-count">0</span>)</div>
+            <div class="chip-list" id="d-unlocks"></div>
+          </div>
+
+          <div class="dns-section">
+            <div class="dns-head">
+              <span class="field-label">DNS Zone Records</span>
+              <button type="button" id="btn-copy-dig" class="btn-small">Copy dig</button>
+            </div>
+            <pre class="code-block"><code id="d-dns"></code></pre>
+          </div>
+        </article>
+      </aside>
+    </div>
+
+    <section class="leaderboard-section" id="leaderboard-section" hidden>
+      <h2>Model Benchmark Leaderboard</h2>
+      <p class="section-note">Measured directly via <code>scripts/benchmark_model.py</code> on <code>data/benchmark/</code>.</p>
+      <div tabindex="0" role="region" aria-labelledby="lb-caption" class="table-wrapper">
+        <table>
+          <caption id="lb-caption" class="sr-only">Model benchmark results</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Dataset</th>
+              <th scope="col">DAG MCQ</th>
+              <th scope="col">Temporal Exact</th>
+              <th scope="col">Multi-hop Hit</th>
+              <th scope="col">QA &lt;=255B</th>
+              <th scope="col">ROUGE-L</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Data: CC-BY-SA 4.0 · Code: MIT · Deterministic static view generated from <code>data/full/all_definitions.jsonl</code>.</span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

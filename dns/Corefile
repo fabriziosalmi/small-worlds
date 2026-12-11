@@ -1,0 +1,5 @@
+qa.small-worlds.example:1053 {
+    file /zones/small-worlds.zone qa.small-worlds.example
+    log
+    errors
+}
