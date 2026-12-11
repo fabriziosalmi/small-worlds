@@ -1,0 +1,5 @@
+qa.smallworlds.it:1053 {
+    file /zones/small-worlds.zone qa.smallworlds.it
+    log
+    errors
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Small Worlds in research, benchmarks, or derivative datasets, please cite it as below."
+title: "Small Worlds"
+abstract: "A chronologically ordered, prerequisite-linked Italian Q&A reference dataset engineered so every answer fits inside a single RFC 1035 DNS TXT character-string (at most 255 UTF-8 octets)."
+authors:
+  - family-names: "Salmi"
+    given-names: "Fabrizio"
+    alias: "fabriziosalmi"
+repository-code: "https://github.com/fabriziosalmi/small-worlds"
+url: "https://github.com/fabriziosalmi/small-worlds"
+license: "CC-BY-SA-4.0"
+version: "1.0.0"
+keywords:
+  - dataset
+  - italian
+  - question-answering
+  - dns
+  - knowledge-graph
+  - curriculum-learning

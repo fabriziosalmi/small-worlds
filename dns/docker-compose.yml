@@ -1,0 +1,13 @@
+services:
+  coredns:
+    image: coredns/coredns:1.12.0
+    command: ["-conf", "/etc/coredns/Corefile"]
+    ports:
+      - "127.0.0.1:1053:1053/udp"
+      - "127.0.0.1:1053:1053/tcp"
+    volumes:
+      - ./Corefile:/etc/coredns/Corefile:ro
+      - ../data/dns/small-worlds.zone:/zones/small-worlds.zone:ro
+    read_only: true
+    mem_limit: 64m
+    restart: unless-stopped

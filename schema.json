@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Small Worlds Italian Q&A DNS Record",
+  "description": "Voce Q&A enciclopedica nativa in italiano, ordinata cronologicamente e vincolata a un singolo chunk DNS TXT RFC 1035 (max 255 ottetti UTF-8).",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "year",
+    "year_display",
+    "era",
+    "category",
+    "discipline",
+    "concept",
+    "question",
+    "answer",
+    "author",
+    "source_work",
+    "prerequisites",
+    "level",
+    "tags"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,3}-\\d{3,4}$",
+      "description": "Identificatore univoco stabile: CATEGORIA-SEQUENZA."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 63,
+      "description": "Label DNS RFC 1035 univoca per query TXT (<slug>.<zona>.), disgiunta dagli ID."
+    },
+    "year": {
+      "type": "integer",
+      "description": "Anno dell'evento o della formulazione; negativo per epoche a.C. o cosmologiche."
+    },
+    "year_display": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Data leggibile in formato italiano (virgola per i decimali, punto per le migliaia)."
+    },
+    "era": {
+      "type": "string",
+      "enum": [
+        "origins",
+        "ancient_civ",
+        "classical",
+        "medieval",
+        "renaissance",
+        "scientific_rev",
+        "industrial",
+        "modern",
+        "contemporary"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "PHY",
+        "MAT",
+        "CHE",
+        "BIO",
+        "GEO",
+        "AST",
+        "MED",
+        "INF",
+        "ING",
+        "FIL",
+        "SOC",
+        "STO",
+        "ART",
+        "LET",
+        "MUS"
+      ]
+    },
+    "discipline": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "minLength": 2
+    },
+    "concept": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100,
+      "description": "Lemma concettuale canonico in italiano."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160,
+      "description": "Domanda naturale in italiano grammaticalmente completa, terminante con punto interrogativo."
+    },
+    "answer": {
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 255,
+      "description": "Risposta enciclopedica autosufficiente in italiano, max 255 ottetti UTF-8 (singola character-string DNS TXT RFC 1035)."
+    },
+    "author": {
+      "type": ["string", "null"]
+    },
+    "source_work": {
+      "type": ["string", "null"]
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2,3}-\\d{3,4}$"
+      }
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_àèéìòù]+$"
+      },
+      "minItems": 1,
+      "maxItems": 6
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2,3}-\\d{3,4}$"
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^<[A-Z][A-Z0-9_:]+>$"
+      }
+    }
+  },
+  "additionalProperties": false
+}

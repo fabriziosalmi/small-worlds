@@ -1,0 +1,9 @@
+Small Worlds uses a dual-license model:
+
+1. Dataset and documentation (`seeds/`, `data/`, `schema.json`, `metadata.json`, `retired_ids.txt`, `*.md`):
+   Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0).
+   See LICENSE-DATA for details.
+
+2. Source code, scripts, tests, and tooling (`scripts/`, `tests/`, `dns/`, `Makefile`, `.github/`):
+   Licensed under the MIT License.
+   See LICENSE-CODE for details.
